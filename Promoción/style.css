@@ -1,0 +1,183 @@
+body {
+    margin: 0;
+    padding-top: 0px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(270deg, #ffe8c9, #ffe9d2, #ffe1c2, #f5e0c3, #ffe1cf,#ffe6dc, #fff9de,#ffe7fb,#c8faef);
+    background-size: 1200% 1200%;
+    animation: cafeGradient 25s ease infinite;
+}
+@keyframes cafeGradient {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 50%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Contenedor general con 4 carruseles uno al lado del otro */
+.carruseles {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    
+}
+
+/* Caja del carrusel */
+.carrusel {
+    width: 250px;
+    height: 78vh;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+    border: none;
+    mask-image: linear-gradient(to bottom,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+);
+    -webkit-mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        black 8%,
+        black 92%,
+        transparent 100%
+    );
+}
+
+/* Contenedor de imágenes (duplicadas) */
+.contenido {
+    display: flex;
+    flex-direction: column;
+    animation: scroll 30s linear infinite;
+}
+
+/* Animación infinita perfecta */
+@keyframes scroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); } /* solo hasta la mitad */
+}
+
+.carrusel img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.titulo{
+    font-size: 4rem;
+    text-align: center;
+    font-style: inherit;
+    color: #bb906c;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    font-family: 'Dancing Script', cursive;
+    background: linear-gradient(45deg, #a7785f, #ffc2ac);  
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip:text;
+}
+.tit{
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #503a28;
+}
+.card{
+    width: 250px;
+    height: 345px;
+    background-color: #ffffffa1;
+    margin-top: 20px;
+    border-radius: 10px;
+    padding-top: 20px;
+}
+.precio{
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: rgb(102, 75, 52);
+    border-radius: 10px;
+}
+
+
+/* Pantallas medianas (tablets) */
+@media (max-width: 992px) {
+    .carruseles {
+        gap: 20px;
+    }
+
+    .carrusel {
+        width: 220px;
+        height: 70vh;
+    }
+
+    .carrusel img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .titulo {
+        font-size: 3rem;
+    }
+}
+
+/* Pantallas pequeñas (celulares) */
+@media (max-width: 768px) {
+    .carruseles {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .carrusel {
+        width: 180px;
+        height: 60vh;
+    }
+
+    .carrusel img {
+        width: 160px;
+        height: 160px;
+    }
+
+    .titulo {
+        font-size: 2.5rem;
+    }
+
+    .card {
+        width: 180px;
+        height: auto;
+        padding-bottom: 15px;
+    }
+
+    .tit {
+        font-size: 0.9rem;
+    }
+
+    .precio {
+        font-size: 1.2rem;
+    }
+}
+
+/* Pantallas muy pequeñas (≤ 480px) */
+@media (max-width: 480px) {
+    .carruseles {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .carrusel {
+        width: 85%;
+        height: 55vh;
+        margin: auto;
+    }
+
+    .carrusel img {
+        width: 90%;
+        height: auto;
+    }
+
+    .titulo {
+        font-size: 2rem;
+    }
+}
